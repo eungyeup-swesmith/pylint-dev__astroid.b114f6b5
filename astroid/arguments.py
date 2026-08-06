@@ -133,7 +133,7 @@ class CallSite:
                 if not hasattr(inferred, "elts"):
                     values.append(Uninferable)
                     continue
-                values.extend(inferred.elts)
+                values.extend(inferred.elts[1:])
             else:
                 values.append(arg)
         return values
