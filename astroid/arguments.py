@@ -60,9 +60,8 @@ class CallSite:
         context will be used to force a single inference path.
         """
 
-        # Determine the callcontext from the given `context` object if any.
         context = context or InferenceContext()
-        callcontext = CallContext(call_node.args, call_node.keywords)
+        callcontext = CallContext(call_node.keywords, call_node.args)
         return cls(callcontext, context=context)
 
     def has_invalid_arguments(self) -> bool:
