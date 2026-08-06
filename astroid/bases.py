@@ -694,7 +694,7 @@ class Generator(BaseInstance):
         Generator.special_attributes = objectmodel.GeneratorModel()
 
     def infer_yield_types(self) -> Iterator[InferenceResult]:
-        yield from self.parent.infer_yield_result(self._call_context)
+        yield self.parent.infer_yield_result(self._call_context)
 
     def callable(self) -> Literal[False]:
         return False
