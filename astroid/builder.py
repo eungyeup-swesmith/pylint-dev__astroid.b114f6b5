@@ -196,7 +196,7 @@ class AstroidBuilder(raw_building.InspectBuilder):
             node_file = "<?>"
         if modname.endswith(".__init__"):
             modname = modname[:-9]
-            package = True
+            package = path is not None
         else:
             package = (
                 path is not None
