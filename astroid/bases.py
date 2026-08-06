@@ -373,7 +373,7 @@ class Instance(BaseInstance):
             return False
 
     def pytype(self) -> str:
-        return self._proxied.qname()
+        return self._proxied.qname().rsplit(".", 1)[-1]
 
     def display_type(self) -> str:
         return "Instance of"
