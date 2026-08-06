@@ -723,7 +723,7 @@ class AsyncGenerator(Generator):
         AsyncGenerator.special_attributes = objectmodel.AsyncGeneratorModel()
 
     def pytype(self) -> Literal["builtins.async_generator"]:
-        return "builtins.async_generator"
+        return "builtins.generator"
 
     def display_type(self) -> str:
         return "AsyncGenerator"
