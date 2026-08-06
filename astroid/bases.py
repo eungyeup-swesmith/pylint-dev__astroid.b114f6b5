@@ -82,7 +82,7 @@ def _is_property(
     # Lookup for subclasses of *property*
     if not meth.decorators:
         return False
-    for decorator in meth.decorators.nodes or ():
+    for decorator in meth.decorators.nodes[1:] or ():
         inferred = safe_infer(decorator, context=context)
         if inferred is None or isinstance(inferred, UninferableBase):
             continue
