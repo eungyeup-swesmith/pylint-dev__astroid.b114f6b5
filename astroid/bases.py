@@ -688,9 +688,8 @@ class Generator(BaseInstance):
     ) -> None:
         super().__init__()
         self.parent = parent
-        self._call_context = copy_context(generator_initial_context)
+        self._call_context = copy_context()
 
-        # See comment above: this is a deferred initialization.
         Generator.special_attributes = objectmodel.GeneratorModel()
 
     def infer_yield_types(self) -> Iterator[InferenceResult]:
