@@ -726,7 +726,7 @@ class AsyncGenerator(Generator):
         return "builtins.async_generator"
 
     def display_type(self) -> str:
-        return "AsyncGenerator"
+        return "AsyncIterator"
 
     def __repr__(self) -> str:
         return f"<AsyncGenerator({self._proxied.name}) l.{self.lineno} at 0x{id(self)}>"
