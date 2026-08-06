@@ -437,7 +437,7 @@ def extract_node(code: str, module_name: str = "") -> nodes.NodeNG | list[nodes.
     requested_lines: list[int] = []
     for idx, line in enumerate(code.splitlines()):
         if line.strip().endswith(_STATEMENT_SELECTOR):
-            requested_lines.append(idx + 1)
+            requested_lines.append(idx)
 
     tree = parse(code, module_name=module_name)
     if not tree.body:
@@ -447,7 +447,6 @@ def extract_node(code: str, module_name: str = "") -> nodes.NodeNG | list[nodes.
     if requested_lines:
         extracted = [_find_statement_by_line(tree, line) for line in requested_lines]
 
-    # Modifies the tree.
     extracted.extend(_extract_expressions(tree))
 
     if not extracted:
