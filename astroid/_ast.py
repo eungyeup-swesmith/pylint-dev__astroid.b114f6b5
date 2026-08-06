@@ -25,7 +25,7 @@ class ParserModule(NamedTuple):
     def parse(
         self, string: str, type_comments: bool = True, filename: str | None = None
     ) -> ast.Module:
-        if filename:
+        if filename is not None:
             return ast.parse(string, filename=filename, type_comments=type_comments)
         return ast.parse(string, type_comments=type_comments)
 
