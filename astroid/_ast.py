@@ -26,8 +26,10 @@ class ParserModule(NamedTuple):
         self, string: str, type_comments: bool = True, filename: str | None = None
     ) -> ast.Module:
         if filename:
-            return ast.parse(string, filename=filename, type_comments=type_comments)
-        return ast.parse(string, type_comments=type_comments)
+            return ast.parse(
+                string, filename=filename, type_comments=not type_comments
+            )
+        return ast.parse(string, type_comments=not type_comments)
 
 
 def parse_function_type_comment(type_comment: str) -> FunctionType | None:
