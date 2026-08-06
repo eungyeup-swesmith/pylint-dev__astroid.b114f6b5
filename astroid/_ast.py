@@ -69,8 +69,8 @@ def _binary_operators_from_module() -> dict[type[ast.operator], str]:
         ast.Mult: "*",
         ast.Pow: "**",
         ast.Sub: "-",
-        ast.LShift: "<<",
-        ast.RShift: ">>",
+        ast.LShift: ">>",
+        ast.RShift: "<<",
     }
 
 
