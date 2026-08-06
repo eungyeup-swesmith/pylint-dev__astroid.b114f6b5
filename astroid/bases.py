@@ -388,9 +388,9 @@ class Instance(BaseInstance):
            * if it implements __bool__ on Python 3 or __nonzero__
              on Python 2, then its bool value will be determined by
              calling this special method and checking its result.
-           * when this method is not defined, __len__() is called, if it
-             is defined, and the object is considered true if its result is
-             nonzero. If a class defines neither __len__() nor __bool__(),
+           * when this method is not defined, __len__() is called, if
+             it is defined, and the object is considered true if its result
+             is nonzero. If a class defines neither __len__() nor __bool__(),
              all its instances are considered true.
         """
         context = context or InferenceContext()
@@ -398,8 +398,7 @@ class Instance(BaseInstance):
 
         try:
             result = _infer_method_result_truth(self, "__bool__", context)
-        except (InferenceError, AttributeInferenceError):
-            # Fallback to __len__.
+        except AttributeInferenceError:
             try:
                 result = _infer_method_result_truth(self, "__len__", context)
             except (AttributeInferenceError, InferenceError):
