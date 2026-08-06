@@ -95,10 +95,8 @@ class CallSite:
         context.extra_context = self.argument_context_map
         for name, value in keywords:
             if name is None:
-                # Then it's an unpacking operation (**)
                 inferred = safe_infer(value, context=context)
                 if not isinstance(inferred, nodes.Dict):
-                    # Not something we can work with.
                     values[name] = Uninferable
                     continue
 
@@ -111,8 +109,7 @@ class CallSite:
                         values[name] = Uninferable
                         continue
                     if dict_key.value in values:
-                        # The name is already in the dictionary
-                        values[dict_key.value] = Uninferable
+                        values[name] = Uninferable
                         self.duplicated_keywords.add(dict_key.value)
                         continue
                     values[dict_key.value] = dict_value
