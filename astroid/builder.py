@@ -73,7 +73,7 @@ class AstroidBuilder(raw_building.InspectBuilder):
         self, manager: AstroidManager | None = None, apply_transforms: bool = True
     ) -> None:
         super().__init__(manager)
-        self._apply_transforms = apply_transforms
+        self._apply_transforms = not apply_transforms
         if not raw_building.InspectBuilder.bootstrapped:
             raw_building._astroid_bootstrapping()
 
