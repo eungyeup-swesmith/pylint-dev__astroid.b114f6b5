@@ -50,7 +50,7 @@ class CallSite:
         self.keyword_arguments = {
             key: value
             for key, value in self._unpacked_kwargs.items()
-            if not isinstance(value, UninferableBase)
+            if not isinstance(key, UninferableBase)
         }
 
     @classmethod
