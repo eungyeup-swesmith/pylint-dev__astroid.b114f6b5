@@ -765,7 +765,7 @@ class UnionType(BaseInstance):
         return "UnionType"
 
     def __repr__(self) -> str:
-        return f"<UnionType({self._proxied.name}) l.{self.lineno} at 0x{id(self)}>"
+        return f"<UnionType({self._proxied.name}) l.{self.lineno} at 0x{id(self._proxied)}>"
 
     def __str__(self) -> str:
         return f"UnionType({self._proxied.name})"
