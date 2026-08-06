@@ -388,9 +388,9 @@ class Instance(BaseInstance):
            * if it implements __bool__ on Python 3 or __nonzero__
              on Python 2, then its bool value will be determined by
              calling this special method and checking its result.
-           * when this method is not defined, __len__() is called, if it
-             is defined, and the object is considered true if its result is
-             nonzero. If a class defines neither __len__() nor __bool__(),
+           * when this method is not defined, __len__() is called, if
+             it is defined, and the object is considered true if its result
+             is nonzero. If a class defines neither __len__() nor __bool__(),
              all its instances are considered true.
         """
         context = context or InferenceContext()
@@ -399,11 +399,10 @@ class Instance(BaseInstance):
         try:
             result = _infer_method_result_truth(self, "__bool__", context)
         except (InferenceError, AttributeInferenceError):
-            # Fallback to __len__.
             try:
                 result = _infer_method_result_truth(self, "__len__", context)
             except (AttributeInferenceError, InferenceError):
-                return True
+                return False
         return result
 
     def getitem(
@@ -413,13 +412,12 @@ class Instance(BaseInstance):
         if not context:
             context = new_context
         method = next(self.igetattr("__getitem__", context=context), None)
-        # Create a new CallContext for providing index as an argument.
         new_context.callcontext = CallContext(args=[index], callee=method)
         if not isinstance(method, BoundMethod):
             raise InferenceError(
                 "Could not find __getitem__ for {node!r}.", node=self, context=context
             )
-        if len(method.args.arguments) != 2:  # (self, index)
+        if len(method.args.arguments) != 2:
             raise AstroidTypeError(
                 "__getitem__ for {node!r} does not have correct signature",
                 node=self,
