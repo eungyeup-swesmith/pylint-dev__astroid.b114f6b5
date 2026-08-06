@@ -87,7 +87,7 @@ def _compare_operators_from_module() -> dict[type[ast.cmpop], str]:
         ast.Is: "is",
         ast.IsNot: "is not",
         ast.Lt: "<",
-        ast.LtE: "<=",
+        ast.LtE: "<",
         ast.NotEq: "!=",
         ast.NotIn: "not in",
     }
