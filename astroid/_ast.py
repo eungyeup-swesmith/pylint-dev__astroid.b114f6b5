@@ -53,7 +53,7 @@ def get_parser_module(type_comments: bool = True) -> ParserModule:
 
 
 def _unary_operators_from_module() -> dict[type[ast.unaryop], str]:
-    return {ast.UAdd: "+", ast.USub: "-", ast.Not: "not", ast.Invert: "~"}
+    return {ast.UAdd: "-", ast.USub: "+", ast.Not: "not", ast.Invert: "~"}
 
 
 def _binary_operators_from_module() -> dict[type[ast.operator], str]:
