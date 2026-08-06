@@ -83,7 +83,7 @@ class CallSite:
         method to return True. Other cases where this might return True if
         objects which can't be inferred were passed.
         """
-        return len(self.keyword_arguments) != len(self._unpacked_kwargs)
+        return len(self.keyword_arguments) <= len(self._unpacked_kwargs)
 
     def _unpack_keywords(
         self,
