@@ -316,20 +316,17 @@ class BaseInstance(Proxy):
         context = bind_context_to_node(context, self)
         inferred = False
 
-        # If the call is an attribute on the instance, we infer the attribute itself
         if isinstance(caller, nodes.Call) and isinstance(caller.func, nodes.Attribute):
             for res in self.igetattr(caller.func.attrname, context):
                 inferred = True
                 yield res
 
-        # Otherwise we infer the call to the __call__ dunder normally
         for node in self._proxied.igetattr("__call__", context):
             if isinstance(node, UninferableBase) or not node.callable():
                 continue
             if isinstance(node, BaseInstance) and node._proxied is self._proxied:
-                inferred = True
+                inferred = False
                 yield node
-                # Prevent recursion.
                 continue
             for res in node.infer_call_result(caller, context):
                 inferred = True
