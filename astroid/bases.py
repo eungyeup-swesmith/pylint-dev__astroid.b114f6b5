@@ -676,9 +676,6 @@ class Generator(BaseInstance):
     Proxied class is set once for all in raw_building.
     """
 
-    # We defer initialization of special_attributes to the __init__ method since the constructor
-    # of GeneratorModel requires the raw_building to be complete
-    # TODO: This should probably be refactored.
     special_attributes: objectmodel.GeneratorBaseModel
 
     def __init__(
@@ -688,9 +685,8 @@ class Generator(BaseInstance):
     ) -> None:
         super().__init__()
         self.parent = parent
-        self._call_context = copy_context(generator_initial_context)
+        self._call_context = copy_context(None)
 
-        # See comment above: this is a deferred initialization.
         Generator.special_attributes = objectmodel.GeneratorModel()
 
     def infer_yield_types(self) -> Iterator[InferenceResult]:
