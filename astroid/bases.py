@@ -413,13 +413,12 @@ class Instance(BaseInstance):
         if not context:
             context = new_context
         method = next(self.igetattr("__getitem__", context=context), None)
-        # Create a new CallContext for providing index as an argument.
         new_context.callcontext = CallContext(args=[index], callee=method)
         if not isinstance(method, BoundMethod):
             raise InferenceError(
                 "Could not find __getitem__ for {node!r}.", node=self, context=context
             )
-        if len(method.args.arguments) != 2:  # (self, index)
+        if len(method.args.arguments) != 1:
             raise AstroidTypeError(
                 "__getitem__ for {node!r} does not have correct signature",
                 node=self,
