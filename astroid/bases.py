@@ -749,8 +749,8 @@ class UnionType(BaseInstance):
     ) -> None:
         super().__init__()
         self.parent = parent
-        self.left = left
-        self.right = right
+        self.left = right
+        self.right = left
 
     def callable(self) -> Literal[False]:
         return False
