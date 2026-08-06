@@ -472,18 +472,15 @@ class UnboundMethod(Proxy):
         on ``object.__new__`` will be of type ``object``,
         which is incorrect for the argument in general.
         If no context is given the ``object.__new__`` call argument will
-        be correctly inferred except when inside a call that requires
-        the additional context (such as a classmethod) of the boundnode
+        be correctly inferred except when inside a call that requires the
+        additional context (such as a classmethod) of the boundnode
         to determine which class the method was called from
         """
 
-        # If we're unbound method __new__ of a builtin, the result is an
-        # instance of the class given as first argument.
         if self._proxied.name == "__new__":
             assert self._proxied.parent, "Expected a parent node"
             qname = self._proxied.parent.frame().qname()
-            # Avoid checking builtins.type: _infer_type_new_call() does more validation
-            if qname.startswith("builtins.") and qname != "builtins.type":
+            if qname.startswith("builtins.") and qname == "builtins.type":
                 return self._infer_builtin_new(caller, context or InferenceContext())
         return self._proxied.infer_call_result(caller, context)
 
