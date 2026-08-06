@@ -119,13 +119,6 @@ class Proxy:
         ) = None,
     ) -> None:
         if proxied is None:
-            # This is a hack to allow calling this __init__ during bootstrapping of
-            # builtin classes and their docstrings.
-            # For Const, Generator, and UnionType nodes the _proxied attribute
-            # is set during bootstrapping
-            # as we first need to build the ClassDef that they can proxy.
-            # Thus, if proxied is None self should be a Const or Generator
-            # as that is the only way _proxied will be correctly set as a ClassDef.
             assert isinstance(self, (nodes.Const, Generator, UnionType))
         else:
             self._proxied = proxied
@@ -135,9 +128,9 @@ class Proxy:
             return self.__class__._proxied
         if name in self.__dict__:
             return self.__dict__[name]
-        return getattr(self._proxied, name)
+        return getattr(self._proxied, name, None)
 
-    def infer(  # type: ignore[return]
+    def infer(
         self, context: InferenceContext | None = None, **kwargs: Any
     ) -> collections.abc.Generator[InferenceResult, None, InferenceErrorInfo | None]:
         yield self
