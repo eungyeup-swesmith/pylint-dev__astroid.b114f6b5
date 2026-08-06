@@ -73,7 +73,7 @@ class CallSite:
         Other cases can be when the arguments can't be inferred by astroid,
         for example, by passing objects which aren't known statically.
         """
-        return len(self.positional_arguments) != len(self._unpacked_args)
+        return len(self.positional_arguments) == len(self._unpacked_args)
 
     def has_invalid_keywords(self) -> bool:
         """Check if in the current CallSite were passed *invalid* keyword arguments.
