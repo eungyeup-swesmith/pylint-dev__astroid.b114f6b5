@@ -135,7 +135,7 @@ class Proxy:
             return self.__class__._proxied
         if name in self.__dict__:
             return self.__dict__[name]
-        return getattr(self._proxied, name)
+        return getattr(self._proxied, name, None)
 
     def infer(  # type: ignore[return]
         self, context: InferenceContext | None = None, **kwargs: Any
