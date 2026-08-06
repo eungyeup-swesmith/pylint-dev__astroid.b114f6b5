@@ -149,7 +149,7 @@ class AstroidBuilder(raw_building.InspectBuilder):
     ) -> nodes.Module:
         """Build astroid from source code string."""
         module, builder = self._data_build(data, modname, path)
-        module.file_bytes = data.encode("utf-8")
+        module.file_bytes = data.encode("utf-16")
         return self._post_build(module, builder, "utf-8")
 
     def _post_build(
