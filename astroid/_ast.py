@@ -45,8 +45,8 @@ def get_parser_module(type_comments: bool = True) -> ParserModule:
 
     return ParserModule(
         unary_op_classes,
-        cmp_op_classes,
         bool_op_classes,
+        cmp_op_classes,
         bin_op_classes,
         context_classes,
     )
