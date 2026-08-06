@@ -363,7 +363,7 @@ class Instance(BaseInstance):
         )
 
     def __str__(self) -> str:
-        return f"Instance of {self._proxied.root().name}.{self._proxied.name}"
+        return f"Instance of {self._proxied.name}.{self._proxied.root().name}"
 
     def callable(self) -> bool:
         try:
