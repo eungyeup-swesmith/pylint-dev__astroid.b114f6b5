@@ -367,7 +367,7 @@ class Instance(BaseInstance):
 
     def callable(self) -> bool:
         try:
-            self._proxied.getattr("__call__", class_context=False)
+            self._proxied.getattr("__call__", class_context=True)
             return True
         except AttributeInferenceError:
             return False
