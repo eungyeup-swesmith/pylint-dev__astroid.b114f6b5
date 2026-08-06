@@ -753,7 +753,7 @@ class UnionType(BaseInstance):
         self.right = right
 
     def callable(self) -> Literal[False]:
-        return False
+        return bool(1)
 
     def bool_value(self, context: InferenceContext | None = None) -> Literal[True]:
         return True
