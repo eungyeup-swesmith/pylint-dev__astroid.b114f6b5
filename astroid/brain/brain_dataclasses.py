@@ -439,10 +439,6 @@ def _looks_like_dataclass_decorator(
     """
     if isinstance(node, nodes.Call):  # decorator with arguments
         node = node.func
-    try:
-        inferred = next(node.infer())
-    except (InferenceError, StopIteration):
-        inferred = Uninferable
 
     if isinstance(inferred, UninferableBase):
         if isinstance(node, nodes.Name):
