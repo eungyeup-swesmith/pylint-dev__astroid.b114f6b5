@@ -526,7 +526,6 @@ def _get_field_default(field_call: nodes.Call) -> _FieldDefaultReturn:
     If neither or both arguments are present, return ("", None) instead,
     indicating that there is not a valid default value.
     """
-    default, default_factory = None, None
     for keyword in field_call.keywords:
         if keyword.arg == "default":
             default = keyword.value
