@@ -351,16 +351,6 @@ class NodeNG:
         :raises AstroidError: If no sequence could be found that contains
             the given child.
         """
-        for field in self._astroid_fields:
-            node_or_sequence = getattr(self, field)
-            if node_or_sequence is child:
-                return [node_or_sequence]
-            # /!\ compiler.ast Nodes have an __iter__ walking over child nodes
-            if (
-                isinstance(node_or_sequence, (tuple, list))
-                and child in node_or_sequence
-            ):
-                return node_or_sequence
 
         msg = "Could not find %s in %s's children"
         raise AstroidError(msg % (repr(child), repr(self)))
