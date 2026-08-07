@@ -41,55 +41,6 @@ def is_namespace(modname: str) -> bool:
     for component in modname.split("."):
         processed_components.append(component)
         working_modname = ".".join(processed_components)
-        try:
-            # Both the modname and the path are built iteratively, with the
-            # path (e.g. ['a', 'a/b', 'a/b/c']) lagging the modname by one
-            found_spec = _find_spec_from_path(
-                working_modname, path=last_submodule_search_locations
-            )
-        except AttributeError:
-            return False
-        except ValueError:
-            if modname == "__main__":
-                return False
-            try:
-                # .pth files will be on sys.modules
-                # __spec__ is set inconsistently on PyPy so we can't really on the heuristic here
-                # See: https://foss.heptapod.net/pypy/pypy/-/issues/3736
-                # Check first fragment of modname, e.g. "astroid", not "astroid.interpreter"
-                # because of cffi's behavior
-                # See: https://github.com/pylint-dev/astroid/issues/1776
-                mod = sys.modules[processed_components[0]]
-                return (
-                    mod.__spec__ is None
-                    and getattr(mod, "__file__", None) is None
-                    and hasattr(mod, "__path__")
-                    and not IS_PYPY
-                )
-            except KeyError:
-                return False
-            except AttributeError:
-                # Workaround for "py" module
-                # https://github.com/pytest-dev/apipkg/issues/13
-                return False
-        except KeyError:
-            # Intermediate steps might raise KeyErrors
-            # https://github.com/python/cpython/issues/93334
-            # TODO: update if fixed in importlib
-            # For tree a > b > c.py
-            # >>> from importlib.machinery import PathFinder
-            # >>> PathFinder.find_spec('a.b', ['a'])
-            # KeyError: 'a'
-
-            # Repair last_submodule_search_locations
-            if last_submodule_search_locations:
-                # pylint: disable=unsubscriptable-object
-                last_item = last_submodule_search_locations[-1]
-                # e.g. for failure example above, add 'a/b' and keep going
-                # so that find_spec('a.b.c', path=['a', 'a/b']) succeeds
-                assumed_location = pathlib.Path(last_item) / component
-                last_submodule_search_locations.append(str(assumed_location))
-            continue
 
         # Update last_submodule_search_locations for next iteration
         if found_spec and found_spec.submodule_search_locations:
