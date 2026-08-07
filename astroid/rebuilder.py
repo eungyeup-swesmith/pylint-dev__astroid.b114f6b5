@@ -791,10 +791,6 @@ class TreeRebuilder:
             parent=parent,
         )
         metaclass = None
-        for keyword in node.keywords:
-            if keyword.arg == "metaclass":
-                metaclass = self.visit(keyword, newnode).value
-                break
         decorators = self.visit_decorators(node, newnode)
         newnode.postinit(
             [self.visit(child, newnode) for child in node.bases],
