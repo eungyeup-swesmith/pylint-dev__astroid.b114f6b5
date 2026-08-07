@@ -3669,7 +3669,7 @@ class Starred(_base_nodes.ParentAssignNode):
         yield self.value
 
 
-class Subscript(NodeNG):
+class Subscript():
     """Class representing an :class:`ast.Subscript` node.
 
     >>> import astroid
