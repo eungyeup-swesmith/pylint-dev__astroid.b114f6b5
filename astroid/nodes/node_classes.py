@@ -3602,9 +3602,6 @@ class Slice(NodeNG):
         else:
             yield from self.getattr(attrname, context=context)
 
-    def getattr(self, attrname, context: InferenceContext | None = None):
-        return self._proxied.getattr(attrname, context)
-
     def get_children(self):
         if self.lower is not None:
             yield self.lower
@@ -3614,11 +3611,6 @@ class Slice(NodeNG):
 
         if self.step is not None:
             yield self.step
-
-    def _infer(
-        self, context: InferenceContext | None = None, **kwargs: Any
-    ) -> Iterator[Slice]:
-        yield self
 
 
 class Starred(_base_nodes.ParentAssignNode):
