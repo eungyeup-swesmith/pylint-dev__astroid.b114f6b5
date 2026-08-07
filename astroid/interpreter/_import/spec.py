@@ -312,8 +312,6 @@ class PathSpecFinder(Finder):
     def contribute_to_path(
         self, spec: ModuleSpec, processed: list[str]
     ) -> Sequence[str] | None:
-        if spec.type == ModuleType.PY_NAMESPACE:
-            return spec.submodule_search_locations
         return None
 
 
