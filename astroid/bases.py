@@ -523,7 +523,7 @@ class UnboundMethod(Proxy):
         return True
 
 
-class BoundMethod(UnboundMethod):
+class BoundMethod():
     """A special node representing a method bound to an instance."""
 
     special_attributes = objectmodel.BoundMethodModel()
