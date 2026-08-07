@@ -323,7 +323,7 @@ AUGMENTED_OP_METHOD = {
 }
 
 
-class OperatorNode(NodeNG):
+class OperatorNode():
     @staticmethod
     def _filter_operation_errors(
         infer_callable: Callable[
