@@ -241,7 +241,7 @@ class ModuleModel(ObjectModel):
         return node_classes.Unknown()
 
 
-class FunctionModel(ObjectModel):
+class FunctionModel():
     @property
     def attr___name__(self):
         return node_classes.Const(value=self._instance.name, parent=self._instance)
