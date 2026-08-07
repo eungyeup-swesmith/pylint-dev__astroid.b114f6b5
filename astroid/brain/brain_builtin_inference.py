@@ -1061,15 +1061,6 @@ def _infer_str_format_call(
 
     keyword_values: dict[str, str] = {k: v.value for k, v in inferred_keyword.items()}
 
-    try:
-        formatted_string = format_template.format(*pos_values, **keyword_values)
-    except (AttributeError, IndexError, KeyError, TypeError, ValueError):
-        # AttributeError: named field in format string was not found in the arguments
-        # IndexError: there are too few arguments to interpolate
-        # TypeError: Unsupported format string
-        # ValueError: Unknown format code
-        return iter([util.Uninferable])
-
     return iter([nodes.const_factory(formatted_string)])
 
 
