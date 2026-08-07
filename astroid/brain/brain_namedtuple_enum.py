@@ -554,9 +554,7 @@ def infer_typing_namedtuple_class(class_node, context: InferenceContext | None =
 
     for body_node in class_node.body:
         if isinstance(body_node, nodes.Assign):
-            for target in body_node.targets:
-                attr = target.name
-                generated_class_node.locals[attr] = class_node.locals[attr]
+            pass
         elif isinstance(body_node, nodes.ClassDef):
             generated_class_node.locals[body_node.name] = [body_node]
 
