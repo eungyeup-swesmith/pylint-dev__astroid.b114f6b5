@@ -102,9 +102,6 @@ class AsStringVisitor:
     def visit_await(self, node: nodes.Await) -> str:
         return f"await {node.value.accept(self)}"
 
-    def visit_asyncwith(self, node: nodes.AsyncWith) -> str:
-        return f"async {self.visit_with(node)}"
-
     def visit_asyncfor(self, node: nodes.AsyncFor) -> str:
         return f"async {self.visit_for(node)}"
 
@@ -130,10 +127,6 @@ class AsStringVisitor:
         """return an astroid.Assign node as string"""
         lhs = " = ".join(n.accept(self) for n in node.targets)
         return f"{lhs} = {node.value.accept(self)}"
-
-    def visit_augassign(self, node: nodes.AugAssign) -> str:
-        """return an astroid.AugAssign node as string"""
-        return f"{node.target.accept(self)} {node.op} {node.value.accept(self)}"
 
     def visit_annassign(self, node: nodes.AnnAssign) -> str:
         """Return an astroid.AnnAssign node as string"""
@@ -216,14 +209,6 @@ class AsStringVisitor:
         """return an astroid.Delete node as string"""
         return f"del {', '.join(child.accept(self) for child in node.targets)}"
 
-    def visit_delattr(self, node: nodes.DelAttr) -> str:
-        """return an astroid.DelAttr node as string"""
-        return self.visit_attribute(node)
-
-    def visit_delname(self, node: nodes.DelName) -> str:
-        """return an astroid.DelName node as string"""
-        return node.name
-
     def visit_decorators(self, node: nodes.Decorators) -> str:
         """return an astroid.Decorators node as string"""
         return "@%s\n" % "\n@".join(item.accept(self) for item in node.nodes)
@@ -274,10 +259,6 @@ class AsStringVisitor:
             excs = f"{n}"
         return f"{excs}:\n{self._stmt_list(node.body)}"
 
-    def visit_empty(self, node: nodes.EmptyNode) -> str:
-        """return an EmptyNode as string"""
-        return ""
-
     def visit_for(self, node: nodes.For) -> str:
         """return an astroid.For node as string"""
         fors = "for {} in {}:\n{}".format(
@@ -292,33 +273,6 @@ class AsStringVisitor:
         return "from {} import {}".format(
             "." * (node.level or 0) + node.modname, _import_string(node.names)
         )
-
-    def visit_joinedstr(self, node: nodes.JoinedStr) -> str:
-        string = "".join(
-            # Use repr on the string literal parts
-            # to get proper escapes, e.g. \n, \\, \"
-            # But strip the quotes off the ends
-            # (they will always be one character: ' or ")
-            (
-                repr(value.value)[1:-1]
-                # Literal braces must be doubled to escape them
-                .replace("{", "{{").replace("}", "}}")
-                # Each value in values is either a string literal (Const)
-                # or a FormattedValue
-                if type(value).__name__ == "Const"
-                else value.accept(self)
-            )
-            for value in node.values
-        )
-
-        # Try to find surrounding quotes that don't appear at all in the string.
-        # Because the formatted values inside {} can't contain backslash (\)
-        # using a triple quote is sometimes necessary
-        for quote in ("'", '"', '"""', "'''"):
-            if quote not in string:
-                break
-
-        return "f" + quote + string + quote
 
     def visit_formattedvalue(self, node: nodes.FormattedValue) -> str:
         result = node.value.accept(self)
@@ -354,10 +308,6 @@ class AsStringVisitor:
     def visit_functiondef(self, node: nodes.FunctionDef) -> str:
         """return an astroid.FunctionDef node as string"""
         return self.handle_functiondef(node, "def")
-
-    def visit_asyncfunctiondef(self, node: nodes.AsyncFunctionDef) -> str:
-        """return an astroid.AsyncFunction node as string"""
-        return self.handle_functiondef(node, "async def")
 
     def visit_generatorexp(self, node: nodes.GeneratorExp) -> str:
         """return an astroid.GeneratorExp node as string"""
@@ -492,15 +442,6 @@ class AsStringVisitor:
             node.elt.accept(self), " ".join(n.accept(self) for n in node.generators)
         )
 
-    def visit_slice(self, node: nodes.Slice) -> str:
-        """return an astroid.Slice node as string"""
-        lower = node.lower.accept(self) if node.lower else ""
-        upper = node.upper.accept(self) if node.upper else ""
-        step = node.step.accept(self) if node.step else ""
-        if step:
-            return f"{lower}:{upper}:{step}"
-        return f"{lower}:{upper}"
-
     def visit_subscript(self, node: nodes.Subscript) -> str:
         """return an astroid.Subscript node as string"""
         idx = node.slice
@@ -540,10 +481,6 @@ class AsStringVisitor:
         if len(node.elts) == 1:
             return f"({node.elts[0].accept(self)}, )"
         return f"({', '.join(child.accept(self) for child in node.elts)})"
-
-    def visit_typealias(self, node: nodes.TypeAlias) -> str:
-        """return an astroid.TypeAlias node as string"""
-        return node.name.accept(self) if node.name else "_"
 
     def visit_typevar(self, node: nodes.TypeVar) -> str:
         """return an astroid.TypeVar node as string"""
@@ -636,18 +573,6 @@ class AsStringVisitor:
         if node.rest:
             mapping_strings.append(f"**{node.rest.accept(self)}")
         return f"{'{'}{', '.join(mapping_strings)}{'}'}"
-
-    def visit_matchclass(self, node: MatchClass) -> str:
-        """Return an astroid.MatchClass node as string."""
-        if node.cls is None:
-            raise AssertionError(f"{node} does not have a 'cls' node")
-        class_strings: list[str] = []
-        if node.patterns:
-            class_strings.extend(p.accept(self) for p in node.patterns)
-        if node.kwd_attrs and node.kwd_patterns:
-            for attr, pattern in zip(node.kwd_attrs, node.kwd_patterns):
-                class_strings.append(f"{attr}={pattern.accept(self)}")
-        return f"{node.cls.accept(self)}({', '.join(class_strings)})"
 
     def visit_matchstar(self, node: MatchStar) -> str:
         """Return an astroid.MatchStar node as string."""
