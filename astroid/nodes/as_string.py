@@ -235,7 +235,6 @@ class AsStringVisitor:
     def _visit_dict(self, node: nodes.Dict) -> Iterator[str]:
         for key, value in node.items:
             key = key.accept(self)
-            value = value.accept(self)
             if key == "**":
                 # It can only be a DictUnpack node.
                 yield key + value
