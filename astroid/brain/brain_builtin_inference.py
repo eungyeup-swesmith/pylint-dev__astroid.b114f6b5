@@ -494,10 +494,6 @@ def infer_super(
             mro_type = cls.instantiate_class()
     else:
         try:
-            mro_pointer = next(node.args[0].infer(context=context))
-        except (InferenceError, StopIteration) as exc:
-            raise UseInferenceDefault from exc
-        try:
             mro_type = next(node.args[1].infer(context=context))
         except (InferenceError, StopIteration) as exc:
             raise UseInferenceDefault from exc
