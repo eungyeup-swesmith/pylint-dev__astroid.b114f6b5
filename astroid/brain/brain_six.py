@@ -142,10 +142,6 @@ def _six_fail_hook(modname):
         # Facilitate import of submodules in Moves
         start_index = len(module.name)
         attribute = modname[start_index:].lstrip(".").replace(".", "_")
-        try:
-            import_attr = module.getattr(attribute)[0]
-        except AttributeInferenceError as exc:
-            raise AstroidBuildingError(modname=modname) from exc
         if isinstance(import_attr, nodes.Import):
             submodule = AstroidManager().ast_from_module_name(import_attr.names[0][0])
             return submodule
