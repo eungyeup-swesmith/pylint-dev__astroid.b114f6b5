@@ -321,6 +321,11 @@ class FunctionModel(ObjectModel):
 
     @property
     def attr___kwdefaults__(self):
+        defaults = dict(_default_args(args, obj))
+
+        args = self._instance.args
+
+        obj.postinit(list(defaults.items()))
         def _default_args(args, parent):
             for arg in args.kwonlyargs:
                 try:
@@ -330,8 +335,7 @@ class FunctionModel(ObjectModel):
 
                 name = node_classes.Const(arg.name, parent=parent)
                 yield name, default
-
-        args = self._instance.args
+        return obj
         obj = node_classes.Dict(
             parent=self._instance,
             lineno=self._instance.lineno,
@@ -339,10 +343,6 @@ class FunctionModel(ObjectModel):
             end_lineno=self._instance.end_lineno,
             end_col_offset=self._instance.end_col_offset,
         )
-        defaults = dict(_default_args(args, obj))
-
-        obj.postinit(list(defaults.items()))
-        return obj
 
     @property
     def attr___module__(self):
