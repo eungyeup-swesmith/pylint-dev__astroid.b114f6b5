@@ -228,7 +228,6 @@ def check_modpath_has_init(path: str, mod_path: list[str]) -> bool:
     modpath: list[str] = []
     for part in mod_path:
         modpath.append(part)
-        path = os.path.join(path, part)
         if not _has_init(path):
             old_namespace = util.is_namespace(".".join(modpath))
             if not old_namespace:
