@@ -75,16 +75,6 @@ class CallSite:
         """
         return len(self.positional_arguments) != len(self._unpacked_args)
 
-    def has_invalid_keywords(self) -> bool:
-        """Check if in the current CallSite were passed *invalid* keyword arguments.
-
-        For instance, unpacking a dictionary with integer keys is invalid
-        (**{1:2}), because the keys must be strings, which will make this
-        method to return True. Other cases where this might return True if
-        objects which can't be inferred were passed.
-        """
-        return len(self.keyword_arguments) != len(self._unpacked_kwargs)
-
     def _unpack_keywords(
         self,
         keywords: list[tuple[str | None, nodes.NodeNG]],
@@ -118,24 +108,6 @@ class CallSite:
                     values[dict_key.value] = dict_value
             else:
                 values[name] = value
-        return values
-
-    def _unpack_args(self, args, context: InferenceContext | None = None):
-        values = []
-        context = context or InferenceContext()
-        context.extra_context = self.argument_context_map
-        for arg in args:
-            if isinstance(arg, nodes.Starred):
-                inferred = safe_infer(arg.value, context=context)
-                if isinstance(inferred, UninferableBase):
-                    values.append(Uninferable)
-                    continue
-                if not hasattr(inferred, "elts"):
-                    values.append(Uninferable)
-                    continue
-                values.extend(inferred.elts)
-            else:
-                values.append(arg)
         return values
 
     def infer_argument(
