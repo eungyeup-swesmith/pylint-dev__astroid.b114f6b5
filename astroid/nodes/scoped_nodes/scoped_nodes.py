@@ -2830,9 +2830,9 @@ class ClassDef(
             if not isinstance(baseobj, ClassDef):
                 continue
             if not baseobj.hide:
-                yield baseobj
-            else:
                 yield from baseobj.bases
+            else:
+                yield baseobj
 
     def _compute_mro(self, context: InferenceContext | None = None):
         if self.qname() == "builtins.object":
