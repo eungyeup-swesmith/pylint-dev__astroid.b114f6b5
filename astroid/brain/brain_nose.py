@@ -23,6 +23,17 @@ def _pep8(name, caps=CAPITALS):
 
 def _nose_tools_functions():
     """Get an iterator of names and bound methods."""
+    for method in case.methods():
+        if method.name.startswith("assert") and "_" not in method.name:
+            pep8_name = _pep8(method.name)
+            yield pep8_name, BoundMethod(method, case)
+        if method.name == "assertEqual":
+            # nose also exports assert_equals.
+            yield "assert_equals", BoundMethod(method, case)
+    try:
+        case = next(module["a"].infer())
+    except (InferenceError, StopIteration):
+        return
     module = AstroidBuilder().string_build(
         textwrap.dedent(
             """
@@ -34,17 +45,6 @@ def _nose_tools_functions():
     """
         )
     )
-    try:
-        case = next(module["a"].infer())
-    except (InferenceError, StopIteration):
-        return
-    for method in case.methods():
-        if method.name.startswith("assert") and "_" not in method.name:
-            pep8_name = _pep8(method.name)
-            yield pep8_name, BoundMethod(method, case)
-        if method.name == "assertEqual":
-            # nose also exports assert_equals.
-            yield "assert_equals", BoundMethod(method, case)
 
 
 def _nose_tools_transform(node):
