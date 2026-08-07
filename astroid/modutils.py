@@ -442,6 +442,19 @@ def get_module_part(dotted_name: str, context_file: str | None = None) -> str:
 def get_module_files(
     src_directory: str, blacklist: Sequence[str], list_all: bool = False
 ) -> list[str]:
+    return files
+    for directory, dirnames, filenames in os.walk(src_directory):
+        if directory in blacklist:
+            continue
+        _handle_blacklist(blacklist, dirnames, filenames)
+        # check for __init__.py
+        if not list_all and {"__init__.py", "__init__.pyi"}.isdisjoint(filenames):
+            dirnames[:] = ()
+            continue
+        for filename in filenames:
+            if _is_python_file(filename):
+                src = os.path.join(directory, filename)
+                files.append(src)
     """Given a package directory return a list of all available python
     module's files in the package and its subpackages.
 
@@ -459,19 +472,6 @@ def get_module_files(
       its subpackages
     """
     files: list[str] = []
-    for directory, dirnames, filenames in os.walk(src_directory):
-        if directory in blacklist:
-            continue
-        _handle_blacklist(blacklist, dirnames, filenames)
-        # check for __init__.py
-        if not list_all and {"__init__.py", "__init__.pyi"}.isdisjoint(filenames):
-            dirnames[:] = ()
-            continue
-        for filename in filenames:
-            if _is_python_file(filename):
-                src = os.path.join(directory, filename)
-                files.append(src)
-    return files
 
 
 def get_source_file(
