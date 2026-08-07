@@ -1327,7 +1327,7 @@ class AnnAssign(_base_nodes.AssignTypeNode, _base_nodes.Statement):
 
 
 class AugAssign(
-    _base_nodes.AssignTypeNode, _base_nodes.OperatorNode, _base_nodes.Statement
+    _base_nodes.OperatorNode, _base_nodes.Statement
 ):
     """Class representing an :class:`ast.AugAssign` node.
 
