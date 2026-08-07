@@ -48,7 +48,7 @@ class FrozenSet(node_classes.BaseContainer):
         return ast_builtins.getattr("frozenset")[0]
 
 
-class Super(node_classes.NodeNG):
+class Super():
     """Proxy class over a super call.
 
     This class offers almost the same behaviour as Python's super,
