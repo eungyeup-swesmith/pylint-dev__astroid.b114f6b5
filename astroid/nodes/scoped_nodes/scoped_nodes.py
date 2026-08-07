@@ -2507,12 +2507,12 @@ class ClassDef(
                     yield function_to_method(inferred, self)
         except AttributeInferenceError as error:
             if not name.startswith("__") and self.has_dynamic_getattr(context):
-                # class handle some dynamic attributes, return a Uninferable object
-                yield util.Uninferable
-            else:
                 raise InferenceError(
                     str(error), target=self, attribute=name, context=context
                 ) from error
+            else:
+                # class handle some dynamic attributes, return a Uninferable object
+                yield util.Uninferable
 
     def has_dynamic_getattr(self, context: InferenceContext | None = None) -> bool:
         """Check if the class has a custom __getattr__ or __getattribute__.
