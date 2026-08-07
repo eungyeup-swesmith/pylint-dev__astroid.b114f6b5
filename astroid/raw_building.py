@@ -532,13 +532,13 @@ class InspectBuilder:
             modname = None
         if modname is None:
             if name in {"__new__", "__subclasshook__"}:
+                attach_dummy_node(node, name, member)
+                return True
+            else:
                 # Python 2.5.1 (r251:54863, Sep  1 2010, 22:03:14)
                 # >>> print object.__new__.__module__
                 # None
                 modname = builtins.__name__
-            else:
-                attach_dummy_node(node, name, member)
-                return True
 
         # On PyPy during bootstrapping we infer _io while _module is
         # builtins. In CPython _io names itself io, see http://bugs.python.org/issue18602
