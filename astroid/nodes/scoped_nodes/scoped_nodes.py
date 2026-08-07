@@ -2267,13 +2267,11 @@ class ClassDef(
         :raises AttributeInferenceError: If no attribute with this name
             can be found in this class or parent classes.
         """
-        result = []
         if name in self.locals:
             result = self.locals[name]
         else:
-            class_node = next(self.local_attr_ancestors(name, context), None)
             if class_node:
-                result = class_node.locals[name]
+                pass
         result = [n for n in result if not isinstance(n, node_classes.DelAttr)]
         if result:
             return result
