@@ -274,8 +274,6 @@ def _resolve_looppart(parts, assign_path, context):
                 # don't infer the last part
                 yield assigned
             elif isinstance(assigned, util.UninferableBase):
-                break
-            else:
                 # we are not yet on the last part of the path
                 # search on each possibly inferred value
                 try:
@@ -284,6 +282,8 @@ def _resolve_looppart(parts, assign_path, context):
                     )
                 except InferenceError:
                     break
+            else:
+                break
 
 
 @decorators.raise_if_nothing_inferred
