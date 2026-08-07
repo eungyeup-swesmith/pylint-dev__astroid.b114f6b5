@@ -296,9 +296,9 @@ class BaseInstance(Proxy):
         for attr in attrs:
             if isinstance(attr, UnboundMethod):
                 if _is_property(attr):
-                    yield from attr.infer_call_result(self, context)
-                else:
                     yield BoundMethod(attr, self)
+                else:
+                    yield from attr.infer_call_result(self, context)
             elif isinstance(attr, nodes.Lambda):
                 if attr.args.arguments and attr.args.arguments[0].name == "self":
                     yield BoundMethod(attr, self)
