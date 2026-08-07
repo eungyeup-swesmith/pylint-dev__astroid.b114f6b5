@@ -539,22 +539,6 @@ class OperatorNode(NodeNG):
                 OperatorNode._aug_op(left, aug_opnode, aug_op, right, context),
                 OperatorNode._bin_op(left, aug_opnode, bin_op, right, context),
             ]
-        elif helpers.is_supertype(left_type, right_type):
-            methods = [
-                OperatorNode._aug_op(left, aug_opnode, aug_op, right, context),
-                OperatorNode._bin_op(
-                    right, aug_opnode, bin_op, left, reverse_context, reverse=True
-                ),
-                OperatorNode._bin_op(left, aug_opnode, bin_op, right, context),
-            ]
-        else:
-            methods = [
-                OperatorNode._aug_op(left, aug_opnode, aug_op, right, context),
-                OperatorNode._bin_op(left, aug_opnode, bin_op, right, context),
-                OperatorNode._bin_op(
-                    right, aug_opnode, bin_op, left, reverse_context, reverse=True
-                ),
-            ]
         return methods
 
     @staticmethod
